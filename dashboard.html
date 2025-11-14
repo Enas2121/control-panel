@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+     if (!localStorage.getItem("loggedIn")) {
+     window.location.href = "login.html";
+    }
+    </script>
+
+
+
+    <title>Dashboard</title>
+</head>
+<body dir="rtl">
+    <div class="sidebar" >
+        <ul>
+            <li>
+                
+                <h2>المدير</h2>
+            </li>
+            <li>
+                <a href="#"><i class="fas fa-home"></i>
+                    <p>الصفحة الرئيسية</p></a>
+            </li>
+            <li>
+                
+                <a href="customers.html"><i class="fas fa-users"></i>
+                    <p>العملاء</p></a>
+            </li>
+            <li>
+                
+                <a href="#"><i class="fas fa-table"></i>
+                    <p>المنتجات</p></a>
+            </li>
+            <li>
+                
+                <a href="purchases.html"><i class="fas fa-cart-plus"></i>
+                    <p>المشتريات</p></a>
+            </li>
+            <li>
+                
+                <a href="sales.html"><i class="fas fa-box"></i>
+                    <p>المبيعات</p></a>
+            </li>
+            <li>
+               
+                <a href="pending.html"> <i class="fas fa-star"></i>
+                    <p>الطلبات المعلقة</p></a>
+            </li>
+            <li>
+                
+                <a href="invoices.html"><i class="fas fa-pen"></i>
+                    <p>الفواتير المفتوحة</p></a>
+            </li>
+            <li>
+                
+                <a href="#"><i class="fas fa-cog"></i>
+                    <p>الاعدادات</p></a>
+            </li>
+            <li class="log-out">
+                
+                <a href="#" onclick="logout()">
+               <i class="fas fa-sign-out"></i>
+               <p>تسجيل الخروج</p>
+                </a>
+            </li>
+
+            
+        </ul>
+    </div>
+    
+    <div class="content">
+        <div class="title-info">
+            <p>dashboard</p>
+            <i class="fas fa-chart-bar"></i>
+        </div>
+
+        <div class="data-info">
+            <div class="box">
+               <i class="fas fa-users"></i>
+               <div class="data">
+                <p>الموظفين</p>
+                <span>100</span>
+               </div>
+            </div>
+            <div class="box">
+               <i class="fas fa-pen"></i>
+               <div class="data">
+                <p>العمليات</p>
+                <span>99</span>
+               </div>
+            </div>
+            <div class="box">
+               <i class="fas fa-table"></i>
+               <div class="data">
+                <p>المبيعات</p>
+                <span>95</span>
+               </div>
+            </div>
+            <div class="box">
+               <i class="fas fa-dollar"></i>
+               <div class="data">
+                <p>الارباح</p>
+                <span>100%</span>
+               </div>
+            </div>
+        </div>
+
+        <div class="title-info">
+            <p>products</p>
+            <i class="fas fa-table"></i>
+        </div>
+        <table >
+            <thead>
+                <tr>
+                    <th>المنتج </th>
+                    <th>السعر</th>
+                    <th>الكمية</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>هاتف</td>
+                    <td> <span class="price">1500$</span></td>
+                    <td><span class="count">200</span></td>
+                  
+                </tr>
+                <tr>
+                    <td>هاتف</td>
+                    <td> <span class="price">1500$</span></td>
+                    <td><span class="count">200</span></td>
+                  
+                </tr>
+                <tr>
+                    <td>هاتف</td>
+                    <td> <span class="price">1500$</span></td>
+                    <td><span class="count">200</span></td>
+                  
+                </tr>
+                <tr>
+                    <td>هاتف</td>
+                    <td> <span class="price">1500$</span></td>
+                    <td><span class="count">200</span></td>
+                  
+                </tr>
+                <tr>
+                    <td>هاتف</td>
+                    <td> <span class="price">1500$</span></td>
+                    <td><span class="count">200</span></td>
+                  
+                </tr>
+                <tr>
+                    <td>هاتف</td>
+                    <td> <span class="price">1500$</span></td>
+                    <td><span class="count">200</span></td>
+                  
+                </tr>
+                
+            </tbody>
+        </table>
+
+        <div class="title-info">
+            <p>Recent Activities</p>
+            <i class="fas fa-table"></i>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Action</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>John Doe</td>
+                    <td>Logged in</td>
+                    <td>2023-10-01</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Jane Smith</td>
+                    <td>Updated profile</td>
+                    <td>2023-10-02</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Bob Johnson</td>
+                    <td>Deleted item</td>
+                    <td>2023-10-03</td>
+                </tr>
+            </tbody>
+        </table>
+    
+
+
+    </div>
+
+
+
+<script>
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+
+
+
+
+
+
+   
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>الإعدادات</title>
+
+    <style>
+        .settings-box {
+            background-color: rgb(5, 26, 110);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            width: 60%;
+        }
+
+        .settings-box input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            background-color: rgb(7,16,61);
+            border: none;
+            border-radius: 6px;
+            color: white;
+        }
+
+        .settings-box button {
+            padding: 10px 20px;
+            background-color: rgb(9,49,212);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<script>
+if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "login.html";
+}
+</script>
+
+<div class="sidebar">
+    <ul>
+        <li><h2>المدير</h2></li>
+
+        <li><a href="index.html"><i class="fas fa-home"></i><p>الصفحة الرئيسية</p></a></li>
+        <li><a href="customers.html"><i class="fas fa-users"></i><p>العملاء</p></a></li>
+        <li><a href="products.html"><i class="fas fa-table"></i><p>المنتجات</p></a></li>
+        <li><a href="purchases.html"><i class="fas fa-cart-plus"></i><p>المشتريات</p></a></li>
+        <li><a href="pending.html"><i class="fas fa-star"></i><p>الطلبات المعلقة</p></a></li>
+        <li><a href="invoices.html"><i class="fas fa-pen"></i><p>الفواتير المفتوحة</p></a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i><p>الإعدادات</p></a></li>
+
+        <li class="log-out">
+            <a href="#" onclick="logout()"><i class="fas fa-sign-out"></i><p>تسجيل الخروج</p></a>
+        </li>
+    </ul>
+</div>
+
+<script>
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+<div class="content">
+
+    <div class="title-info">
+        <p>الإعدادات</p>
+        <i class="fas fa-cog"></i>
+    </div>
+
+    <div class="settings-box">
+        <h3>تغيير بيانات تسجيل الدخول</h3>
+
+        <input type="text" id="newuser" placeholder="اسم مستخدم جديد">
+        <input type="password" id="newpass" placeholder="كلمة مرور جديدة">
+        <button onclick="saveSettings()">حفظ</button>
+    </div>
+
+</div>
+
+<script>
+function saveSettings() {
+    let user = document.getElementById("newuser").value;
+    let pass = document.getElementById("newpass").value;
+
+    if (!user || !pass) {
+        alert("املأ جميع الحقول");
+        return;
+    }
+
+    localStorage.setItem("loginUser", user);
+    localStorage.setItem("loginPass", pass);
+
+    alert("تم الحفظ ✔");
+}
+</script>
+
+</body>
+</html>

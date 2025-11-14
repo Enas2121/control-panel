@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>العملاء</title>
+
+    
+</head>
+
+<body>
+
+<!-- منع الوصول بدون تسجيل دخول -->
+<script>
+if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "login.html";
+}
+</script>
+
+<div class="sidebar">
+    <ul>
+        <li><h2>المدير</h2></li>
+
+        <li><a href="index.html"><i class="fas fa-home"></i><p>الصفحة الرئيسية</p></a></li>
+        <li><a href="customers.html"><i class="fas fa-users"></i><p>العملاء</p></a></li>
+        <li><a href="products.html"><i class="fas fa-table"></i><p>المنتجات</p></a></li>
+        <li><a href="purchases.html"><i class="fas fa-cart-plus"></i><p>المشتريات</p></a></li>
+        <li><a href="pending.html"><i class="fas fa-star"></i><p>الطلبات المعلقة</p></a></li>
+        <li><a href="invoices.html"><i class="fas fa-pen"></i><p>الفواتير المفتوحة</p></a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i><p>الإعدادات</p></a></li>
+
+        <li class="log-out">
+            <a href="#" onclick="logout()">
+                <i class="fas fa-sign-out"></i>
+                <p>تسجيل الخروج</p>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<script>
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+<div class="content">
+
+    <div class="title-info">
+        <p>إدارة العملاء</p>
+        <i class="fas fa-users"></i>
+    </div>
+
+    <!-- نموذج إضافة عميل -->
+    <div class="form-box">
+        <h3>إضافة عميل</h3>
+        
+        <input type="text" id="name" placeholder="اسم العميل">
+        <input type="text" id="phone" placeholder="رقم الهاتف">
+        <input type="text" id="address" placeholder="العنوان">
+        
+        <button onclick="addCustomer()">إضافة</button>
+    </div>
+
+    <!-- البحث -->
+    <input type="text" id="search" placeholder="ابحث عن عميل..." 
+           onkeyup="displayCustomers()" 
+           style="width: 50%; padding: 10px; background:#07103d; border:none; border-radius:8px; margin:10px;">
+
+    <!-- جدول العملاء -->
+    <table>
+        <thead>
+            <tr>
+                <th>الاسم</th>
+                <th>الهاتف</th>
+                <th>العنوان</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+
+        <tbody id="customer-table"></tbody>
+    </table>
+
+</div>
+
+<!-- سكربت إدارة العملاء -->
+<script>
+let customers = JSON.parse(localStorage.getItem("customers") || "[]");
+
+function addCustomer() {
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let address = document.getElementById("address").value;
+
+    if (name === "" || phone === "" || address === "") {
+        alert("يرجى تعبئة جميع الحقول");
+        return;
+    }
+
+    customers.push({ name, phone, address });
+    localStorage.setItem("customers", JSON.stringify(customers));
+
+    displayCustomers();
+
+    document.getElementById("name").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("address").value = "";
+}
+
+function displayCustomers() {
+    let search = document.getElementById("search").value.toLowerCase();
+    let table = document.getElementById("customer-table");
+
+    table.innerHTML = "";
+
+    customers
+        .filter(c => c.name.toLowerCase().includes(search))
+        .forEach((c, i) => {
+            table.innerHTML += `
+                <tr>
+                    <td>${c.name}</td>
+                    <td>${c.phone}</td>
+                    <td>${c.address}</td>
+                    <td>
+                        <button class="edit-btn" onclick="editCustomer(${i})">تعديل</button>
+                        <button class="delete-btn" onclick="deleteCustomer(${i})">حذف</button>
+                    </td>
+                </tr>
+            `;
+        });
+}
+
+function deleteCustomer(i) {
+    customers.splice(i, 1);
+    localStorage.setItem("customers", JSON.stringify(customers));
+    displayCustomers();
+}
+
+function editCustomer(i) {
+    let newName = prompt("اسم جديد", customers[i].name);
+    let newPhone = prompt("رقم جديد", customers[i].phone);
+    let newAddress = prompt("عنوان جديد", customers[i].address);
+
+    if (!newName || !newPhone || !newAddress) return;
+
+    customers[i] = { name: newName, phone: newPhone, address: newAddress };
+    localStorage.setItem("customers", JSON.stringify(customers));
+    displayCustomers();
+}
+
+displayCustomers();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>الفواتير المفتوحة</title>
+
+    <style>
+        .done-btn {
+            background: green;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: brown;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<script>
+if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "login.html";
+}
+</script>
+
+<div class="sidebar">
+    <ul>
+        <li><h2>المدير</h2></li>
+
+        <li><a href="index.html"><i class="fas fa-home"></i><p>الصفحة الرئيسية</p></a></li>
+        <li><a href="customers.html"><i class="fas fa-users"></i><p>العملاء</p></a></li>
+        <li><a href="products.html"><i class="fas fa-table"></i><p>المنتجات</p></a></li>
+        <li><a href="purchases.html"><i class="fas fa-cart-plus"></i><p>المشتريات</p></a></li>
+        <li><a href="pending.html"><i class="fas fa-star"></i><p>الطلبات المعلقة</p></a></li>
+        <li><a href="invoices.html"><i class="fas fa-pen"></i><p>الفواتير المفتوحة</p></a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i><p>الإعدادات</p></a></li>
+
+        <li class="log-out">
+            <a href="#" onclick="logout()"><i class="fas fa-sign-out"></i><p>تسجيل الخروج</p></a>
+        </li>
+    </ul>
+</div>
+
+<script>
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+<div class="content">
+
+    <div class="title-info">
+        <p>الفواتير المفتوحة</p>
+        <i class="fas fa-pen"></i>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>العميل</th>
+                <th>المبلغ</th>
+                <th>التاريخ</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+
+        <tbody id="invoice-table"></tbody>
+    </table>
+
+</div>
+
+<script>
+let invoices = JSON.parse(localStorage.getItem("invoices") || "[]");
+
+function displayInvoices() {
+    let table = document.getElementById("invoice-table");
+    table.innerHTML = "";
+
+    invoices.forEach((inv, i) => {
+        table.innerHTML += `
+            <tr>
+                <td>${inv.name}</td>
+                <td>${inv.amount}$</td>
+                <td>${inv.date}</td>
+                <td>
+                    <button class="done-btn" onclick="pay(${i})">دفع</button>
+                    <button class="delete-btn" onclick="deleteInvoice(${i})">حذف</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function pay(i) {
+    alert("تم دفع الفاتورة ✔");
+    invoices.splice(i, 1);
+    localStorage.setItem("invoices", JSON.stringify(invoices));
+    displayInvoices();
+}
+
+function deleteInvoice(i) {
+    invoices.splice(i, 1);
+    localStorage.setItem("invoices", JSON.stringify(invoices));
+    displayInvoices();
+}
+
+displayInvoices();
+</script>
+
+</body>
+</html>

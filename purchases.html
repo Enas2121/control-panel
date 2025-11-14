@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>المشتريات</title>
+
+    <style>
+        .form-box {
+            background-color: rgb(5, 26, 110);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .form-box input {
+            width: 30%;
+            padding: 10px;
+            margin: 10px;
+            border: none;
+            background-color: rgb(7,16,61);
+            border-radius: 6px;
+            color: white;
+        }
+
+        .form-box button {
+            padding: 10px 20px;
+            background-color: rgb(9,49,212);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .delete-btn, .edit-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            color: white;
+        }
+
+        .delete-btn { background-color: brown; }
+        .edit-btn { background-color: green; }
+    </style>
+</head>
+
+<body>
+
+<script>
+if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "login.html";
+}
+</script>
+
+<div class="sidebar">
+    <ul>
+        <li><h2>المدير</h2></li>
+
+        <li><a href="index.html"><i class="fas fa-home"></i><p>الصفحة الرئيسية</p></a></li>
+        <li><a href="customers.html"><i class="fas fa-users"></i><p>العملاء</p></a></li>
+        <li><a href="products.html"><i class="fas fa-table"></i><p>المنتجات</p></a></li>
+        <li><a href="purchases.html"><i class="fas fa-cart-plus"></i><p>المشتريات</p></a></li>
+        <li><a href="pending.html"><i class="fas fa-star"></i><p>الطلبات المعلقة</p></a></li>
+        <li><a href="invoices.html"><i class="fas fa-pen"></i><p>الفواتير المفتوحة</p></a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i><p>الإعدادات</p></a></li>
+
+        <li class="log-out">
+            <a href="#" onclick="logout()"><i class="fas fa-sign-out"></i><p>تسجيل الخروج</p></a>
+        </li>
+    </ul>
+</div>
+
+<script>
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+<div class="content">
+
+    <div class="title-info">
+        <p>إدارة المشتريات</p>
+        <i class="fas fa-cart-plus"></i>
+    </div>
+
+    <div class="form-box">
+        <h3>إضافة عملية شراء</h3>
+
+        <input type="text" id="item" placeholder="اسم المنتج">
+        <input type="number" id="qty" placeholder="الكمية">
+        <input type="number" id="cost" placeholder="السعر">
+
+        <button onclick="addPurchase()">إضافة</button>
+    </div>
+
+    <input type="text" id="search" placeholder="ابحث..." 
+           onkeyup="displayPurchases()" 
+           style="width: 50%; padding: 10px; background:#07103d; border:none; border-radius:8px; margin:10px;">
+
+    <table>
+        <thead>
+            <tr>
+                <th>المنتج</th>
+                <th>الكمية</th>
+                <th>السعر</th>
+                <th>الإجمالي</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+
+        <tbody id="purchases-table"></tbody>
+    </table>
+
+</div>
+
+<script>
+let purchases = JSON.parse(localStorage.getItem("purchases") || "[]");
+
+function addPurchase() {
+    let item = document.getElementById("item").value;
+    let qty = document.getElementById("qty").value;
+    let cost = document.getElementById("cost").value;
+
+    if (!item || !qty || !cost) {
+        alert("املأ جميع الحقول");
+        return;
+    }
+
+    purchases.push({ item, qty, cost, total: qty * cost });
+    localStorage.setItem("purchases", JSON.stringify(purchases));
+
+    displayPurchases();
+
+    document.getElementById("item").value = "";
+    document.getElementById("qty").value = "";
+    document.getElementById("cost").value = "";
+}
+
+function displayPurchases() {
+    let search = document.getElementById("search").value.toLowerCase();
+    let table = document.getElementById("purchases-table");
+
+    table.innerHTML = "";
+
+    purchases
+        .filter(p => p.item.toLowerCase().includes(search))
+        .forEach((p, i) => {
+            table.innerHTML += `
+                <tr>
+                    <td>${p.item}</td>
+                    <td>${p.qty}</td>
+                    <td>${p.cost}$</td>
+                    <td>${p.total}$</td>
+                    <td>
+                        <button class="edit-btn" onclick="editPurchase(${i})">تعديل</button>
+                        <button class="delete-btn" onclick="deletePurchase(${i})">حذف</button>
+                    </td>
+                </tr>
+            `;
+        });
+}
+
+function deletePurchase(i) {
+    purchases.splice(i, 1);
+    localStorage.setItem("purchases", JSON.stringify(purchases));
+    displayPurchases();
+}
+
+function editPurchase(i) {
+    let name = prompt("اسم جديد", purchases[i].item);
+    let qty = prompt("كمية جديدة", purchases[i].qty);
+    let cost = prompt("سعر جديد", purchases[i].cost);
+
+    if (!name || !qty || !cost) return;
+
+    purchases[i] = { item: name, qty, cost, total: qty * cost };
+    localStorage.setItem("purchases", JSON.stringify(purchases));
+
+    displayPurchases();
+}
+
+displayPurchases();
+</script>
+
+</body>
+</html>

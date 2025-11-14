@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>قسم المبيعات</title>
+
+    <link rel="stylesheet" href="css/sales.css">
+    
+</head>
+<body>
+
+    <h1>قسم المبيعات</h1>
+
+    <!-- جدول المنتجات -->
+    <div class="table-container">
+        <table id="productsTable">
+            <thead>
+                <tr>
+                    <th>المنتج</th>
+                    <th>السعر</th>
+                    <th>الكمية</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>عطر فاخر</td>
+                    <td>150 ريال</td>
+                    <td>
+                        <div class="qty-box">
+                            <button onclick="changeQty(this, -1)">−</button>
+                            <input type="number" value="1" min="1">
+                            <button onclick="changeQty(this, 1)">+</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>شماغ أصلي</td>
+                    <td>90 ريال</td>
+                    <td>
+                        <div class="qty-box">
+                            <button onclick="changeQty(this, -1)">−</button>
+                            <input type="number" value="1" min="1">
+                            <button onclick="changeQty(this, 1)">+</button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- إضافة منتج جديد -->
+    <div class="add-product">
+        <h3>إضافة منتج جديد</h3>
+
+        <input type="text" id="productName" placeholder="اسم المنتج">
+        <input type="number" id="productPrice" placeholder="السعر (ريال)" min="1">
+        <button onclick="addProduct()">إضافة المنتج للجدول</button>
+    </div>
+
+    <script>
+        function changeQty(btn, amount) {
+            let input = btn.parentElement.querySelector("input");
+            let newValue = parseInt(input.value) + amount;
+            if (newValue >= 1) input.value = newValue;
+        }
+
+        function addProduct() {
+            let name = document.getElementById("productName").value.trim();
+            let price = document.getElementById("productPrice").value.trim();
+
+            if (name === "" || price === "") {
+                alert("الرجاء تعبئة جميع الحقول.");
+                return;
+            }
+
+            // إنشاء صف جديد
+            let table = document.getElementById("productsTable").querySelector("tbody");
+            let newRow = document.createElement("tr");
+
+            newRow.innerHTML = `
+                <td>${name}</td>
+                <td>${price} ريال</td>
+                <td>
+                    <div class="qty-box">
+                        <button onclick="changeQty(this, -1)">−</button>
+                        <input type="number" value="1" min="1">
+                        <button onclick="changeQty(this, 1)">+</button>
+                    </div>
+                </td>
+            `;
+
+            table.appendChild(newRow);
+
+            // تفريغ الحقول
+            document.getElementById("productName").value = "";
+            document.getElementById("productPrice").value = "";
+        }
+    </script>
+
+</body>
+</html>
